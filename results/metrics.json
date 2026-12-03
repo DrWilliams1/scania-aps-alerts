@@ -1,0 +1,176 @@
+{
+  "data_url": "https://archive.ics.uci.edu/static/public/421/aps%2Bfailure%2Bat%2Bscania%2Btrucks.zip",
+  "data_archive_sha256": "5504d0402f54faaf97ac0ca085a621645763f5cfea2eb29c592b057d43d4db89",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "seed": 42,
+  "feature_count": 170,
+  "counts": {
+    "fit": {
+      "rows": 48000,
+      "positives": 800
+    },
+    "validation": {
+      "rows": 12000,
+      "positives": 200
+    },
+    "test": {
+      "rows": 16000,
+      "positives": 375
+    }
+  },
+  "potential_exact_feature_overlap_rows": 0,
+  "challenge_cost_weights": {
+    "false_alert": 10,
+    "missed_failure": 500
+  },
+  "policies": [
+    {
+      "model": "No alerts",
+      "policy": "reference",
+      "validation": null,
+      "test": {
+        "threshold": 1.0,
+        "rows": 16000,
+        "alerts": 0,
+        "detected": 0,
+        "false_alerts": 0,
+        "missed": 375,
+        "true_negatives": 15625,
+        "recall": 0.0,
+        "precision": null,
+        "alert_rate": 0.0,
+        "challenge_cost": 187500
+      },
+      "test_average_precision": null
+    },
+    {
+      "model": "Logistic regression",
+      "policy": "minimum_challenge_cost",
+      "validation": {
+        "threshold": 0.02215458148649374,
+        "rows": 12000,
+        "alerts": 654,
+        "detected": 188,
+        "false_alerts": 466,
+        "missed": 12,
+        "true_negatives": 11334,
+        "recall": 0.94,
+        "precision": 0.2874617737003058,
+        "alert_rate": 0.0545,
+        "challenge_cost": 10660
+      },
+      "test": {
+        "threshold": 0.02215458148649374,
+        "rows": 16000,
+        "alerts": 931,
+        "detected": 352,
+        "false_alerts": 579,
+        "missed": 23,
+        "true_negatives": 15046,
+        "recall": 0.9386666666666666,
+        "precision": 0.37808807733619765,
+        "alert_rate": 0.0581875,
+        "challenge_cost": 17290
+      },
+      "test_average_precision": 0.8195420490192604
+    },
+    {
+      "model": "Logistic regression",
+      "policy": "validation_budget_2pct",
+      "validation": {
+        "threshold": 0.22158959249839363,
+        "rows": 12000,
+        "alerts": 237,
+        "detected": 154,
+        "false_alerts": 83,
+        "missed": 46,
+        "true_negatives": 11717,
+        "recall": 0.77,
+        "precision": 0.6497890295358649,
+        "alert_rate": 0.01975,
+        "challenge_cost": 23830
+      },
+      "test": {
+        "threshold": 0.22158959249839363,
+        "rows": 16000,
+        "alerts": 394,
+        "detected": 307,
+        "false_alerts": 87,
+        "missed": 68,
+        "true_negatives": 15538,
+        "recall": 0.8186666666666667,
+        "precision": 0.7791878172588832,
+        "alert_rate": 0.024625,
+        "challenge_cost": 34870
+      },
+      "test_average_precision": 0.8195420490192604
+    },
+    {
+      "model": "Gradient boosting",
+      "policy": "minimum_challenge_cost",
+      "validation": {
+        "threshold": 0.003068635149572641,
+        "rows": 12000,
+        "alerts": 526,
+        "detected": 195,
+        "false_alerts": 331,
+        "missed": 5,
+        "true_negatives": 11469,
+        "recall": 0.975,
+        "precision": 0.37072243346007605,
+        "alert_rate": 0.043833333333333335,
+        "challenge_cost": 5810
+      },
+      "test": {
+        "threshold": 0.003068635149572641,
+        "rows": 16000,
+        "alerts": 787,
+        "detected": 363,
+        "false_alerts": 424,
+        "missed": 12,
+        "true_negatives": 15201,
+        "recall": 0.968,
+        "precision": 0.46124523506988563,
+        "alert_rate": 0.0491875,
+        "challenge_cost": 10240
+      },
+      "test_average_precision": 0.9171560570795354
+    },
+    {
+      "model": "Gradient boosting",
+      "policy": "validation_budget_2pct",
+      "validation": {
+        "threshold": 0.10942807062098882,
+        "rows": 12000,
+        "alerts": 237,
+        "detected": 177,
+        "false_alerts": 60,
+        "missed": 23,
+        "true_negatives": 11740,
+        "recall": 0.885,
+        "precision": 0.7468354430379747,
+        "alert_rate": 0.01975,
+        "challenge_cost": 12100
+      },
+      "test": {
+        "threshold": 0.10942807062098882,
+        "rows": 16000,
+        "alerts": 375,
+        "detected": 318,
+        "false_alerts": 57,
+        "missed": 57,
+        "true_negatives": 15568,
+        "recall": 0.848,
+        "precision": 0.848,
+        "alert_rate": 0.0234375,
+        "challenge_cost": 29070
+      },
+      "test_average_precision": 0.9171560570795354
+    }
+  ]
+}
